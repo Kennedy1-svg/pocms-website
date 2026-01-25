@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="bg-gray-100 py-8 px-4 mt-16">
       <div className="max-w-7xl mx-auto grid gap-8 md:grid-cols-3 text-center md:text-left">
         <div>
-          <h4 className="text-lg font-bold text-poc-red mb-2">Point of Care Lab</h4>
+          <h4 className="text-lg font-bold text-poc-red mb-2">Point of Care Lab And Diagnostics Centre</h4>
           <p className="text-gray-600 text-sm">
             Reliable diagnostic services with a focus on patient care and quick turnaround.
           </p>
@@ -35,11 +35,11 @@ const Footer = () => {
         <div>
           <h5 className="text-md font-semibold text-poc-red mb-2">Contact</h5>
           <p className="text-gray-600 text-sm">
-            Email: info@pointofcarelab.com
+            Email: pointofcaremedlab.2020@gmail.com
             <br />
-            Phone: +234 800 000 0000
+            Phone: +234 8033282983
             <br />
-            Address: 123 Lab Street, Lagos, Nigeria
+            Address: 2, Adeleye Street, Sawmill, Gbagada, Lagos State, Nigeria
           </p>
         </div>
       </div>

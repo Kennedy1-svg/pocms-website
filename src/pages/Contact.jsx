@@ -1,4 +1,49 @@
+import { useState } from "react";
+
 export default function Contact() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("loading");
+
+    try {
+      const res = await fetch("https://formspree.io/f/mvzklwee", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          ...form,
+          _subject: "New Contact Message"
+        })
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus(""), 5000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus(""), 5000);
+      }
+    } catch (err) {
+      setStatus("error");
+      setTimeout(() => setStatus(""), 5000);
+    }
+  };
+
   return (
     <div className="bg-white py-16 px-4">
       <div className="max-w-3xl mx-auto">
@@ -10,61 +55,82 @@ export default function Contact() {
           We'd love to hear from you! Whether you have questions, feedback, or want to schedule a visit, feel free to reach out.
         </p>
 
-        <form className="space-y-6">
+        {/* Status Messages */}
+        {status === "success" && (
+          <p className="mb-4 text-green-600 text-center">
+            Message sent successfully. We’ll get back to you soon!
+          </p>
+        )}
+
+        {status === "error" && (
+          <p className="mb-4 text-red-600 text-center">
+            Something went wrong. Please try again.
+          </p>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-gray-700 font-semibold mb-2" htmlFor="name">
+            <label className="block text-gray-700 font-semibold mb-2">
               Name
             </label>
             <input
               type="text"
-              id="name"
               name="name"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Your Full Name"
+              value={form.name}
+              onChange={handleChange}
               required
+              placeholder="Your Full Name"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold mb-2" htmlFor="email">
+            <label className="block text-gray-700 font-semibold mb-2">
               Email
             </label>
             <input
               type="email"
-              id="email"
               name="email"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="you@example.com"
+              value={form.email}
+              onChange={handleChange}
               required
+              placeholder="you@mail.com"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold mb-2" htmlFor="message">
+            <label className="block text-gray-700 font-semibold mb-2">
               Message
             </label>
             <textarea
-              id="message"
               name="message"
               rows="5"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="How can we help you?"
+              value={form.message}
+              onChange={handleChange}
               required
-            ></textarea>
+              placeholder="How can we help you?"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-poc-red-bg text-white py-3 rounded-md font-semibold hover:bg-poc-red transition"
+            disabled={status === "loading"}
+            className="w-full bg-poc-red-bg text-white py-3 rounded-md font-semibold hover:bg-poc-red transition disabled:opacity-60"
           >
-            Send Message
+            {status === "loading" ? "Sending..." : "Send Message"}
           </button>
         </form>
 
         <div className="mt-12 text-center text-gray-600">
-          <p>Email: <a href="mailto:info@pointofcarelab.com" className="text-poc-red-bg">info@pointofcarelab.com</a></p>
-          <p>Phone: <a href="tel:+2348000000000" className="text-poc-red-bg">+234 800 000 0000</a></p>
-          <p>Address: 123 Health Avenue, Lagos, Nigeria</p>
+          <p className="text-poc-red-bg">
+            pointofcaremedlab.2020@gmail.com
+          </p>
+          <p className="text-poc-red-bg">
+            +234 803 328 2983
+          </p>
+          <p>Address: 2, Adeleye Street, Sawmill, Gbagada, Lagos</p>
         </div>
       </div>
     </div>

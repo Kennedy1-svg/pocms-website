@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import labpic from "../assets/vacutainers-test-tubes-tray-science-laboratory.jpg";
+
 
 export default function Home() {
   return (
@@ -30,10 +32,11 @@ export default function Home() {
           </div>
           <div className="lg:w-1/2 mt-10 lg:mt-0">
             <img
-              src="/images/lab-illustration.svg"
+              src={labpic}
               alt="Lab Illustration"
               className="w-full max-w-md mx-auto"
             />
+            {/* vacutainers-test-tubes-tray-science-laboratory.jpg */}
           </div>
         </div>
       </section>
